@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Arfa Diaries 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blush:#f9c0ce;--rose:#e8829a;--dusty:#d4688a;
+  --peach:#fde8d8;--cream:#fef9f6;--lav:#eeddf8;
+  --beige:#f5e2da;--gold:#d4a8c7;--deep:#c45c80;
+  --ink:#4a2535;--ink2:#7a4055;--soft:#fce4ec;
+  --grad1:#fce4ec;--grad2:#f3e5f5;--grad3:#fde8d8;
+}
+html{scroll-behavior:smooth}
+
+/* ── FORCE hide system cursor everywhere ── */
+*{cursor:none !important}
+
+body{
+  background:var(--cream);
+  font-family:'Nunito',sans-serif;
+  color:var(--ink);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ══════════════════════════════════════
+   CURSOR — 🎀 bow tie, NEVER arrow
+══════════════════════════════════════ */
+#cur{
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:999999;
+  font-size:24px;
+  transform:translate(-50%,-60%);
+  will-change:left,top;
+  filter:drop-shadow(0 0 6px rgba(212,104,138,.7));
+  transition:filter .2s;
+  line-height:1;
+}
+/* sparkle dots from cursor trail */
+.sk{
+  position:fixed;pointer-events:none;z-index:999990;
+  border-radius:50%;will-change:transform,opacity;
+  animation:skAnim var(--dur,.8s) ease-out forwards;
+}
+@keyframes skAnim{
+  0%  {opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}
+}
+/* emoji sparkles */
+.ek{
+  position:fixed;pointer-events:none;z-index:999989;
+  animation:ekAnim .9s ease-out forwards;
+  font-size:14px;line-height:1;
+}
+@keyframes ekAnim{
+  0%  {opacity:1;transform:translate(0,0) scale(.6) rotate(0deg)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.2) rotate(var(--rot))}
+}
+
+/* ══════════════════════════════════════
+   BUTTERFLIES BACKGROUND
+══════════════════════════════════════ */
+#bfbg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bfly{
+  position:absolute;will-change:transform;
+  animation:bflyAnim linear infinite;
+}
+@keyframes bflyAnim{
+  0%  {transform:translateY(105vh) translateX(0px)    rotate(0deg); opacity:0}
+  5%  {opacity:.5}
+  50% {transform:translateY(45vh)  translateX(var(--bx)) rotate(12deg);opacity:.4}
+  95% {opacity:.3}
+  100%{transform:translateY(-8vh)  translateX(var(--bx2)) rotate(-8deg);opacity:0}
+}
+.bfly-side{
+  position:absolute;opacity:.25;
+  animation:bflySide ease-in-out infinite alternate;
+}
+@keyframes bflySide{
+  from{transform:translate(0,0) rotate(-6deg) scale(1)}
+  to  {transform:translate(var(--sx),var(--sy)) rotate(6deg) scale(1.1)}
+}
+
+/* ══════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════ */
+#prog{
+  position:fixed;top:0;left:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,#f9a8c9,var(--dusty),#c084fc,var(--rose));
+  transition:width .4s ease;
+  box-shadow:0 0 10px rgba(212,104,138,.6),0 0 20px rgba(212,104,138,.3);
+}
+
+/* ══════════════════════════════════════
+   COVER PAGE
+══════════════════════════════════════ */
+#cover{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#fde8c8,#f5d9b5 35%,#e8c89a 70%,#d4a96e);
+}
+.cvr-noise{
+  position:absolute;inset:0;pointer-events:none;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+.cvr-glow{
+  position:absolute;inset:-60px;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(201,169,110,.2),transparent 70%);
+  animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.cvr-float{position:absolute;animation:floatEl var(--fd,8s) ease-in-out infinite;opacity:.55}
+@keyframes floatEl{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(10deg)}}
+.candle{position:absolute;font-size:28px;animation:flicker 2s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-1deg);filter:brightness(1)}35%{transform:scale(1.06) rotate(1deg);filter:brightness(1.25)}65%{transform:scale(.97);filter:brightness(.9)}}
+
+.diary-wrap{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center}
+.diary-book{
+  width:min(340px,88vw);
+  background:linear-gradient(135deg,#8b3a52,#6b2a3e 50%,#4a1a2a);
+  border-radius:6px 18px 18px 6px;
+  padding:40px 36px;position:relative;
+  box-shadow:-8px 0 0 #3a1020,-14px 0 22px rgba(0,0,0,.42),5px 5px 32px rgba(0,0,0,.3),inset 0 0 30px rgba(255,200,180,.06);
+  animation:bookFloat 6s ease-in-out infinite;
+  transition:transform .3s ease;
+}
+.diary-book:hover{transform:scale(1.03) rotate(-.5deg)}
+@keyframes bookFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(.5deg)}}
+.book-spine{
+  position:absolute;left:0;top:0;bottom:0;width:20px;
+  background:linear-gradient(to right,#2a0a18,#5a2030);
+  border-radius:6px 0 0 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.s-dot{width:4px;height:4px;border-radius:50%;background:#c9a96e;opacity:.5}
+.bt-orn{color:#e8d5a3;font-size:18px;letter-spacing:8px;margin-bottom:12px;text-align:center}
+.bt-title{
+  font-family:'Playfair Display',serif;color:#e8d5a3;
+  font-size:clamp(1.4rem,5vw,2rem);font-style:italic;font-weight:400;
+  text-shadow:0 2px 10px rgba(0,0,0,.3);line-height:1.3;margin-bottom:8px;text-align:center;
+}
+.bt-sub{font-family:'Dancing Script',cursive;color:rgba(232,213,163,.7);font-size:1rem;margin-bottom:20px;text-align:center}
+.bt-div{border:none;height:1px;background:linear-gradient(to right,transparent,#c9a96e,transparent);margin:14px 0}
+.bt-flwr{font-size:22px;letter-spacing:4px;text-align:center}
+.bt-yr{font-family:'Dancing Script',cursive;color:rgba(232,213,163,.5);font-size:.9rem;margin-top:14px;text-align:center}
+.open-btn{
+  margin-top:28px;padding:15px 42px;
+  background:linear-gradient(135deg,#c9a96e,#b8912a);
+  border:none;border-radius:30px;
+  font-family:'Dancing Script',cursive;font-size:1.25rem;color:#fff;
+  letter-spacing:.5px;
+  box-shadow:0 4px 22px rgba(180,140,40,.45);
+  transition:all .3s ease;position:relative;overflow:hidden;
+}
+.open-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.25),transparent);
+  border-radius:30px;
+}
+.open-btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 36px rgba(180,140,40,.55)}
+
+/* ══════════════════════════════════════
+   CHAPTERS SHELL
+══════════════════════════════════════ */
+#chapters{display:none}
+.chapter{
+  min-height:100vh;padding:56px 20px 130px;
+  display:none;position:relative;overflow:hidden;
+}
+.chapter.active{display:flex;flex-direction:column;align-items:center}
+.ch-inner{max-width:720px;width:100%;position:relative;z-index:5}
+
+/* Ambient pink glow in chapters */
+.chapter::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 20%,rgba(249,192,206,.22),transparent),
+    radial-gradient(ellipse 50% 40% at 15% 75%,rgba(238,221,248,.2),transparent),
+    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(253,232,216,.15),transparent);
+}
+
+/* ── headings ── */
+.ch-label{
+  font-family:'Dancing Script',cursive;color:var(--dusty);
+  font-size:1rem;letter-spacing:2px;margin-bottom:6px;text-align:center;
+}
+.ch-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,5.5vw,2.9rem);
+  color:var(--ink);font-style:italic;font-weight:400;
+  text-align:center;line-height:1.25;margin-bottom:8px;
+}
+.ch-title em{color:var(--dusty)}
+.ch-orn{text-align:center;font-size:15px;letter-spacing:5px;margin:12px 0 28px;color:var(--rose)}
+
+/* ── REVEAL animation ── */
+.rv{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .75s ease,transform .75s ease}
+.rv.on{opacity:1;transform:none}
+
+/* ══════════════════════════════════════
+   WAVE CARDS  (the bubble cards, now with ripple)
+══════════════════════════════════════ */
+.wave-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:24px 0}
+.wcard{
+  background:linear-gradient(160deg,#fff 0%,#fef0f7 45%,#f5eeff 100%);
+  border-radius:24px;padding:22px 18px;
+  text-align:center;
+  flex:1;min-width:140px;max-width:185px;
+  border:2px solid rgba(249,192,206,.55);
+  box-shadow:0 5px 22px rgba(212,104,138,.13);
+  position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+}
+/* wave shimmer on hover */
+.wcard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 120% 80% at 50% 120%,rgba(249,192,206,.45) 0%,rgba(238,221,248,.3) 50%,transparent 70%);
+  transform:translateY(100%);transition:transform .5s cubic-bezier(.23,1,.32,1);
+}
+.wcard:hover::before{transform:translateY(0)}
+.wcard:hover{transform:translateY(-10px) scale(1.04);box-shadow:0 18px 44px rgba(212,104,138,.25)}
+
+/* ripple on click */
+.wcard .ripple{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:rgba(249,192,206,.45);
+  transform:scale(0);animation:rippleAnim .7s linear forwards;
+}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+.wico{font-size:34px;display:block;margin-bottom:10px;transition:transform .3s ease}
+.wcard:hover .wico{transform:scale(1.2) rotate(-5deg)}
+.wtxt{font-weight:700;font-size:.92rem;color:var(--ink);margin-bottom:4px}
+.wsub{font-size:.75rem;color:#a07080;font-style:italic;line-height:1.5}
+
+/* ── affirmation pop on wcard click ── */
+#aff-pop{
+  position:fixed;z-index:99000;pointer-events:none;
+  background:linear-gradient(135deg,#fff,#fdf0f8);
+  border:2px solid rgba(249,192,206,.7);
+  border-radius:20px;padding:18px 22px;max-width:240px;
+  font-family:'Dancing Script',cursive;font-size:1.05rem;
+  color:var(--ink);text-align:center;line-height:1.7;
+  box-shadow:0 20px 50px rgba(212,104,138,.3);
+  animation:popBounce .4s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes popBounce{from{transform:scale(.4) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+#aff-pop.hiding{animation:popOut .3s ease forwards}
+@keyframes popOut{to{transform:scale(.7) translateY(-10px);opacity:0}}
+
+/* ══════════════════════════════════════
+   BIG QUOTE
+══════════════════════════════════════ */
+.big-quote{
+  text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.15rem,3.5vw,1.65rem);
+  color:var(--ink);line-height:1.75;
+  padding:28px 30px;margin:22px 0;
+  background:linear-gradient(135deg,rgba(249,192,206,.22),rgba(238,221,248,.28));
+  border-radius:22px;border:1.5px solid rgba(249,192,206,.45);
+  box-shadow:0 6px 28px rgba(212,104,138,.09);
+  position:relative;overflow:hidden;
+}
+.big-quote::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--rose),transparent);
+}
+
+/* ══════════════════════════════════════
+   VISUAL CARDS (icon + headline + text)
+══════════════════════════════════════ */
+.vc-grid{display:grid;gap:14px;margin:20px 0}
+.vc{
+  background:linear-gradient(135deg,#fff 0%,#fdf5f9 50%,#f9f0fd 100%);
+  border-radius:22px;padding:24px 22px;
+  display:flex;gap:18px;align-items:flex-start;
+  border:1.5px solid rgba(249,192,206,.45);
+  box-shadow:0 5px 22px rgba(212,104,138,.09);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.vc:hover{transform:translateY(-5px);box-shadow:0 14px 38px rgba(212,104,138,.18)}
+.vc-ico{font-size:34px;flex-shrink:0;margin-top:2px}
+.vc-h{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--ink);margin-bottom:5px}
+.vc-t{font-size:.88rem;color:var(--ink2);line-height:1.75}
+
+/* ══════════════════════════════════════
+   SPLIT (two worlds)
+══════════════════════════════════════ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:540px){.split{grid-template-columns:1fr}}
+.s-card{border-radius:22px;padding:22px 18px}
+.s-card.fad{background:linear-gradient(135deg,#ede8e3,#e0dbd5);border:1.5px solid #d4cec8}
+.s-card.liv{background:linear-gradient(135deg,#fce4ec,#f0e5f8);border:1.5px solid var(--blush)}
+.s-h{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;font-weight:700;margin-bottom:14px}
+.s-card.fad .s-h{color:#999}
+.s-card.liv .s-h{color:var(--dusty)}
+.s-row{padding:5px 0;font-size:.88rem;display:flex;align-items:center;gap:9px;color:var(--ink2)}
+
+/* ══════════════════════════════════════
+   STICKY NOTES
+══════════════════════════════════════ */
+.stickies{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0}
+.sticky{
+  padding:18px 16px;border-radius:8px;
+  font-family:'Dancing Script',cursive;font-size:1rem;
+  color:var(--ink);max-width:175px;text-align:center;line-height:1.65;
+  transform:rotate(var(--sr,0deg));
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:3px 4px 14px rgba(0,0,0,.1);
+}
+.sticky:hover{transform:rotate(0deg) scale(1.1);box-shadow:6px 10px 28px rgba(0,0,0,.15)}
+.sticky:nth-child(1n){background:linear-gradient(135deg,#ffd6e0,#ffaec0)}
+.sticky:nth-child(2n){background:linear-gradient(135deg,#e8d5f5,#d4b8ed)}
+.sticky:nth-child(3n){background:linear-gradient(135deg,#ffecd2,#ffcba4)}
+.sticky:nth-child(4n){background:linear-gradient(135deg,#d4f1f0,#b8e8e6)}
+.sticky:nth-child(5n){background:linear-gradient(135deg,#ffd6e0,#f9a8c9)}
+
+/* ══════════════════════════════════════
+   LETTER / ENVELOPE
+══════════════════════════════════════ */
+.letter{
+  background:linear-gradient(135deg,#fdf6ee,#f5e8d5);
+  border:1.5px solid var(--beige);border-radius:16px;
+  padding:36px 32px;position:relative;margin:26px 0;
+  box-shadow:0 8px 32px rgba(0,0,0,.07),inset 0 0 22px rgba(255,240,220,.4);
+  font-family:'Dancing Script',cursive;font-size:1.12rem;line-height:2;color:var(--ink);
+}
+.letter::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(to right,transparent,var(--rose),transparent);
+  border-radius:16px 16px 0 0;
+}
+.wseal{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:36px;height:36px;
+  background:radial-gradient(circle,#d4688a,#a0304a);
+  border-radius:50%;box-shadow:0 3px 12px rgba(0,0,0,.25);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+
+/* ══════════════════════════════════════
+   DREAM GRID
+══════════════════════════════════════ */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:22px 0}
+.dcard{
+  background:linear-gradient(145deg,#fff 0%,#feeef8 35%,#f2e8ff 70%,#fff5f0 100%);
+  border:1.5px solid rgba(249,192,206,.55);
+  border-radius:20px;padding:24px 14px;text-align:center;
+  box-shadow:0 4px 18px rgba(212,104,138,.09);
+  position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.dcard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(249,192,206,.3),rgba(238,221,248,.35));
+  opacity:0;transition:opacity .3s;
+}
+.dcard:hover{transform:translateY(-9px) rotate(-.5deg);box-shadow:0 18px 42px rgba(212,104,138,.24)}
+.dcard:hover::before{opacity:1}
+.dico{font-size:32px;display:block;margin-bottom:10px;transition:transform .3s ease}
+.dcard:hover .dico{transform:scale(1.25) rotate(-5deg)}
+.dtxt{font-family:'Playfair Display',serif;font-style:italic;font-size:.87rem;color:var(--ink2)}
+
+/* ══════════════════════════════════════
+   FAMILY TILES
+══════════════════════════════════════ */
+.fam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin:22px 0}
+.ftile{
+  background:linear-gradient(135deg,#fff 0%,#fef0f8 40%,#f8eeff 100%);
+  border-radius:22px;padding:24px 18px;text-align:center;
+  border:1.5px solid rgba(249,192,206,.45);
+  box-shadow:0 5px 20px rgba(212,104,138,.1);
+  transition:transform .3s ease,box-shadow .3s;
+}
+.ftile:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(212,104,138,.22)}
+.ftile-ico{font-size:36px;display:block;margin-bottom:10px}
+.ftile-h{font-family:'Playfair Display',serif;font-style:italic;font-size:.98rem;color:var(--ink);margin-bottom:5px}
+.ftile-t{font-size:.82rem;color:var(--ink2);line-height:1.7}
+
+/* ══════════════════════════════════════
+   ✨ AFFIRMATION SECTION (dedicated)
+══════════════════════════════════════ */
+.aff-section{
+  background:linear-gradient(135deg,rgba(249,192,206,.18),rgba(238,221,248,.22),rgba(253,232,216,.15));
+  border-radius:28px;padding:36px 28px;margin:28px 0;
+  border:1.5px solid rgba(249,192,206,.4);
+  position:relative;overflow:hidden;
+}
+.aff-section::before{
+  content:'✨';position:absolute;top:14px;right:18px;font-size:20px;opacity:.4;
+  animation:floatEl 4s ease-in-out infinite;
+}
+.aff-section::after{
+  content:'🌸';position:absolute;bottom:14px;left:18px;font-size:18px;opacity:.35;
+  animation:floatEl 5s ease-in-out infinite reverse;
+}
+.aff-h{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.4rem;color:var(--dusty);text-align:center;margin-bottom:20px;
+}
+.aff-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.aff-card{
+  background:linear-gradient(135deg,#fff 0%,#fef0f8 50%,#f0eeff 100%);
+  border-radius:50px;padding:12px 20px;
+  font-family:'Dancing Script',cursive;font-size:.98rem;color:var(--ink);
+  border:1.5px solid rgba(249,192,206,.6);
+  box-shadow:0 3px 14px rgba(212,104,138,.12);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.aff-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(249,192,206,.25),rgba(238,221,248,.3));
+  opacity:0;transition:.25s;border-radius:50px;
+}
+.aff-card:hover{transform:scale(1.1) translateY(-3px);box-shadow:0 10px 28px rgba(212,104,138,.25)}
+.aff-card:hover::before{opacity:1}
+.aff-tap{
+  text-align:center;font-family:'Dancing Script',cursive;
+  font-size:.88rem;color:#b08090;margin-top:14px;
+}
+
+/* floating aff item on click */
+.aff-float{
+  position:fixed;pointer-events:none;z-index:99100;
+  font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--dusty);
+  background:#fff;padding:10px 18px;border-radius:20px;
+  border:1.5px solid rgba(249,192,206,.7);
+  box-shadow:0 8px 24px rgba(212,104,138,.25);
+  animation:affFloat 2s ease-out forwards;white-space:nowrap;
+}
+@keyframes affFloat{
+  0%{transform:translateY(0) scale(.8);opacity:0}
+  15%{opacity:1;transform:translateY(-10px) scale(1)}
+  80%{opacity:1}
+  100%{transform:translateY(-80px) scale(.95);opacity:0}
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+#nav{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:10000;display:none;
+  background:rgba(255,245,250,.88);backdrop-filter:blur(16px);
+  border:1.5px solid rgba(249,192,206,.65);border-radius:50px;
+  padding:9px 16px;gap:5px;align-items:center;
+  box-shadow:0 8px 32px rgba(212,104,138,.2),0 2px 0 rgba(255,255,255,.8) inset;
+  overflow-x:auto;max-width:96vw;scrollbar-width:none;
+}
+#nav::-webkit-scrollbar{display:none}
+#nav.on{display:flex}
+.nb{
+  background:none;border:none;
+  font-family:'Dancing Script',cursive;font-size:.88rem;
+  color:var(--ink2);padding:7px 13px;border-radius:28px;
+  transition:all .25s ease;white-space:nowrap;flex-shrink:0;
+}
+.nb:hover,.nb.act{
+  background:linear-gradient(135deg,var(--rose),var(--dusty));
+  color:#fff;box-shadow:0 4px 14px rgba(212,104,138,.38);
+  transform:scale(1.06);
+}
+.n-dot{width:4px;height:4px;border-radius:50%;background:rgba(212,104,138,.3);flex-shrink:0}
+
+/* ── page flip overlay ── */
+.pflip{
+  position:fixed;inset:0;z-index:90000;pointer-events:none;
+  background:linear-gradient(135deg,#fef0f8,#fde8d8);
+  transform:scaleX(0);transform-origin:left;
+}
+
+/* ── dream modal ── */
+#dmod{
+  display:none;position:fixed;inset:0;z-index:80000;
+  background:rgba(74,37,53,.38);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;
+}
+#dmod-in{
+  background:linear-gradient(135deg,#fff,#fdf0f8);
+  border-radius:26px;padding:42px 34px;max-width:380px;width:100%;
+  text-align:center;box-shadow:0 32px 80px rgba(212,104,138,.28);
+  position:relative;animation:popBounce .4s cubic-bezier(.34,1.56,.64,1);
+}
+#dmod-cls{position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.4rem;color:var(--ink2)}
+
+/* ── heart burst ── */
+.hb{position:fixed;pointer-events:none;z-index:99000;animation:hbAnim .85s ease-out forwards}
+@keyframes hbAnim{0%{transform:translate(0,0) scale(0);opacity:1}100%{transform:translate(var(--hx),var(--hy)) scale(1);opacity:0}}
+
+/* ── CHAPTER BGs ── */
+#ch0{background:linear-gradient(160deg,#fef9f0,#fdf0e8 60%,#f7e5d8)}
+#ch1{background:linear-gradient(160deg,#fef5f8,#fce8ee 60%,#f5d8e8)}
+#ch2{background:linear-gradient(160deg,#fce4ec,#fdf0f8 50%,#f3e5f5)}
+#ch3{background:linear-gradient(160deg,#fff0f8,#fde8d8 50%,#f5e0ee)}
+#ch4{background:linear-gradient(160deg,#f5e4f8,#fce4ec 40%,#fff0f8)}
+#ch5{background:linear-gradient(160deg,#fdf6ee,#fce0ea 50%,#ede0f0)}
+#ch6{background:linear-gradient(160deg,#fff0f8,#f5e4f8 40%,#fce4ec)}
+#ch7{background:linear-gradient(160deg,#fce4ec,#fdf0f8 50%,#fff5fa)}
+#ch8{background:linear-gradient(160deg,#fde8f0,#f5e0f8 40%,#fdf0e8)}
+#chf{background:linear-gradient(160deg,#f8e0f0,#fde8ec 40%,#fdf0e8)}
+
+/* bookmark arrow */
+.bmark{
+  position:absolute;top:20px;right:20px;
+  width:36px;height:58px;border:none;
+  background:linear-gradient(180deg,var(--rose),var(--dusty));
+  clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);
+  box-shadow:0 5px 16px rgba(0,0,0,.18);
+  z-index:10;transition:transform .3s ease;
+}
+.bmark:hover{transform:translateY(-10px)}
+
+/* mobile */
+@media(max-width:580px){
+  .ch-inner{padding:0 4px}
+  .vc{flex-direction:column;gap:10px}
+  .letter{padding:24px 18px}
+  .aff-section{padding:24px 16px}
+}
+
+/* ═══════════════════════════════════════════
+   CONTINUOUS CARD SHIMMER — all white cards
+   (vc, dcard, ftile, wcard, sticky, aff-card)
+═══════════════════════════════════════════ */
+
+/* Moving shimmer sweep */
+@keyframes shimmerSweep{
+  0%   {background-position:-200% center}
+  100% {background-position: 200% center}
+}
+/* Pulse glow border */
+@keyframes borderPulse{
+  0%,100%{box-shadow:0 5px 22px rgba(212,104,138,.10),0 0 0 0 rgba(249,192,206,.0)}
+  50%    {box-shadow:0 8px 32px rgba(212,104,138,.22),0 0 0 3px rgba(249,192,206,.25)}
+}
+/* Soft float */
+@keyframes softFloat{
+  0%,100%{transform:translateY(0)}
+  50%    {transform:translateY(-4px)}
+}
+/* Icon breathe */
+@keyframes iconBreathe{
+  0%,100%{transform:scale(1)}
+  50%    {transform:scale(1.12)}
+}
+/* Rainbow border shimmer */
+@keyframes rainbowBorder{
+  0%  {border-color:rgba(249,192,206,.6)}
+  25% {border-color:rgba(196,132,252,.5)}
+  50% {border-color:rgba(249,168,212,.6)}
+  75% {border-color:rgba(216,180,254,.5)}
+  100%{border-color:rgba(249,192,206,.6)}
+}
+
+/* ── vc cards: shimmer + pulse ── */
+.vc{
+  animation:borderPulse 3s ease-in-out infinite, rainbowBorder 5s ease-in-out infinite;
+  position:relative;overflow:hidden;
+}
+.vc::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);
+  background-size:200% 100%;
+  animation:shimmerSweep 3.5s ease-in-out infinite;
+  opacity:.7;
+}
+.vc-ico{animation:iconBreathe 4s ease-in-out infinite}
+
+/* ── dream cards: continuous glow + float ── */
+.dcard{
+  animation:softFloat 4s ease-in-out infinite, borderPulse 3.5s ease-in-out infinite, rainbowBorder 6s ease-in-out infinite;
+}
+.dcard::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:20px;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);
+  background-size:200% 100%;
+  animation:shimmerSweep 3s ease-in-out infinite;
+  opacity:.6;
+}
+/* stagger float per child */
+.dcard:nth-child(2){animation-delay:.3s}
+.dcard:nth-child(3){animation-delay:.6s}
+.dcard:nth-child(4){animation-delay:.9s}
+.dcard:nth-child(5){animation-delay:1.2s}
+.dcard:nth-child(6){animation-delay:1.5s}
+.dcard:nth-child(7){animation-delay:1.8s}
+.dcard:nth-child(8){animation-delay:2.1s}
+.dcard:nth-child(9){animation-delay:2.4s}
+.dico{animation:iconBreathe 3.5s ease-in-out infinite}
+
+/* ── family tiles: pulse + shimmer ── */
+.ftile{
+  animation:borderPulse 3s ease-in-out infinite, softFloat 5s ease-in-out infinite, rainbowBorder 7s ease-in-out infinite;
+  position:relative;overflow:hidden;
+}
+.ftile::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:22px;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);
+  background-size:200% 100%;
+  animation:shimmerSweep 4s ease-in-out infinite;
+  opacity:.6;
+}
+.ftile:nth-child(2){animation-delay:.5s}
+.ftile:nth-child(3){animation-delay:1s}
+.ftile:nth-child(4){animation-delay:1.5s}
+.ftile:nth-child(5){animation-delay:2s}
+.ftile:nth-child(6){animation-delay:2.5s}
+.ftile-ico{animation:iconBreathe 4s ease-in-out infinite}
+
+/* ── wave cards: shimmer + float ── */
+.wcard{
+  animation:softFloat 4.5s ease-in-out infinite, borderPulse 3s ease-in-out infinite, rainbowBorder 6s ease-in-out infinite;
+}
+.wcard::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:24px;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);
+  background-size:200% 100%;
+  animation:shimmerSweep 3.2s ease-in-out infinite;
+  opacity:.65;
+}
+.wcard:nth-child(2){animation-delay:.4s}
+.wcard:nth-child(3){animation-delay:.8s}
+.wcard:nth-child(4){animation-delay:1.2s}
+.wico{animation:iconBreathe 3.8s ease-in-out infinite}
+
+/* ── sticky notes: gentle wobble ── */
+@keyframes stickyWobble{
+  0%,100%{transform:rotate(var(--sr,0deg)) scale(1)}
+  25%    {transform:rotate(calc(var(--sr,0deg) + 1deg)) scale(1.02)}
+  75%    {transform:rotate(calc(var(--sr,0deg) - 1deg)) scale(1.02)}
+}
+.sticky{animation:stickyWobble 5s ease-in-out infinite}
+
+/* ── aff-card: pulse glow ── */
+.aff-card{animation:borderPulse 4s ease-in-out infinite}
+
+/* ═══════════════════════════════════════════
+   PER-PAGE UNIQUE DECORATIONS (injected via JS)
+═══════════════════════════════════════════ */
+.pg-deco{position:absolute;pointer-events:none;z-index:1;font-size:22px;opacity:.18;animation:floatEl var(--fd,9s) ease-in-out infinite}
+
+/* Ch0 — ink writing line */
+.ink-line{
+  position:relative;margin:16px auto;max-width:300px;height:2px;
+  background:linear-gradient(to right,transparent,var(--rose),transparent);
+  overflow:visible;
+}
+.ink-line::before{
+  content:'✍️';position:absolute;right:-10px;top:-12px;font-size:18px;
+  animation:inkWrite 2s ease-in-out infinite;
+}
+@keyframes inkWrite{0%,100%{transform:translateX(0)}50%{transform:translateX(-280px)}}
+
+/* Ch1 — raindrop unique */
+.raindrop-row{display:flex;justify-content:center;gap:8px;margin:18px 0}
+.rdrop{
+  width:8px;height:16px;
+  background:linear-gradient(180deg,rgba(212,104,138,.4),rgba(212,104,138,.1));
+  border-radius:50% 50% 60% 60%;
+  animation:rainFall 1.5s ease-in-out infinite;
+}
+.rdrop:nth-child(2){animation-delay:.2s;height:20px}
+.rdrop:nth-child(3){animation-delay:.4s;height:12px}
+.rdrop:nth-child(4){animation-delay:.1s;height:18px}
+.rdrop:nth-child(5){animation-delay:.3s;height:14px}
+@keyframes rainFall{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(6px);opacity:.7}}
+
+/* Ch2 — growing petals */
+@keyframes petalBloom{0%{transform:scale(0) rotate(0deg)}50%{transform:scale(1.2) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
+.bloom-row{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.bloom-petal{font-size:20px;animation:petalBloom 3s ease-in-out infinite}
+.bloom-petal:nth-child(2){animation-delay:.4s}
+.bloom-petal:nth-child(3){animation-delay:.8s}
+.bloom-petal:nth-child(4){animation-delay:1.2s}
+.bloom-petal:nth-child(5){animation-delay:1.6s}
+
+/* Ch3 — mirror / self reflection ripple */
+.mirror-container{
+  margin:18px auto;max-width:200px;
+  background:linear-gradient(135deg,rgba(249,192,206,.2),rgba(238,221,248,.25));
+  border-radius:50%;aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+  box-shadow:0 0 0 6px rgba(249,192,206,.15), 0 0 0 12px rgba(249,192,206,.08), 0 0 0 20px rgba(249,192,206,.04);
+  animation:mirrorPulse 3s ease-in-out infinite;
+}
+@keyframes mirrorPulse{
+  0%,100%{box-shadow:0 0 0 6px rgba(249,192,206,.15),0 0 0 12px rgba(249,192,206,.08),0 0 0 20px rgba(249,192,206,.04)}
+  50%{box-shadow:0 0 0 10px rgba(249,192,206,.25),0 0 0 20px rgba(249,192,206,.12),0 0 0 32px rgba(249,192,206,.06)}
+}
+
+/* Ch4 — clock ticking unique element */
+.clock-row{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px 0;font-family:'Dancing Script',cursive;color:var(--ink2);font-size:.95rem}
+.clock-ico{font-size:28px;animation:tickTock 1s ease-in-out infinite}
+@keyframes tickTock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+
+/* Ch5 — home warmth glow */
+.home-glow{
+  margin:16px auto;text-align:center;font-size:40px;
+  filter:drop-shadow(0 0 8px rgba(249,192,206,.6));
+  animation:homeGlow 2.5s ease-in-out infinite;
+}
+@keyframes homeGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(249,192,206,.4))}50%{filter:drop-shadow(0 0 20px rgba(249,192,206,.9))}}
+
+/* Ch6 — shooting star unique */
+@keyframes shootStar{0%{transform:translateX(-60px) translateY(60px);opacity:0}20%{opacity:1}100%{transform:translateX(320px) translateY(-80px);opacity:0}}
+.shoot-star{display:block;font-size:18px;animation:shootStar 3s ease-in-out infinite;margin:12px auto;width:fit-content}
+.shoot-star:nth-child(2){animation-delay:1.5s;font-size:14px}
+
+/* Ch7 — heart pulse row */
+@keyframes heartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.heart-row{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.hpulse{font-size:20px;animation:heartPulse 1.2s ease-in-out infinite}
+.hpulse:nth-child(2){animation-delay:.15s;font-size:16px}
+.hpulse:nth-child(3){animation-delay:.3s;font-size:24px}
+.hpulse:nth-child(4){animation-delay:.45s;font-size:16px}
+.hpulse:nth-child(5){animation-delay:.6s;font-size:20px}
+
+/* Ch8 — orbiting stars */
+.orbit-wrap{position:relative;margin:20px auto;width:80px;height:80px}
+.orbit-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px}
+.orbit-star{position:absolute;font-size:14px;top:50%;left:50%;animation:orbitAnim var(--od,4s) linear infinite}
+@keyframes orbitAnim{
+  from{transform:rotate(0deg) translateX(36px) rotate(0deg)}
+  to  {transform:rotate(360deg) translateX(36px) rotate(-360deg)}
+}
+
+/* final — confetti row */
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:0}20%{opacity:1}100%{transform:translateY(40px) rotate(360deg);opacity:0}}
+.confetti-row{display:flex;justify-content:center;gap:6px;margin:12px 0;overflow:hidden}
+.conf{font-size:16px;animation:confettiFall var(--cd,2s) ease-in infinite}
+</style>
+</head>
+<body>
+
+<!-- ══ CURSOR ══ -->
+<div id="cur">🎀</div>
+
+<!-- ══ BUTTERFLY BG ══ -->
+<div id="bfbg"></div>
+
+<!-- ══ PROGRESS ══ -->
+<div id="prog" style="width:0%"></div>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div id="cover">
+  <div class="cvr-noise"></div>
+  <div class="cvr-glow"></div>
+
+  <span class="candle" style="bottom:13%;left:10%;animation-delay:.3s">🕯️</span>
+  <span class="candle" style="bottom:17%;right:9%;animation-delay:.8s">🕯️</span>
+  <span class="cvr-float" style="top:13%;left:7%;--fd:8s">🌸</span>
+  <span class="cvr-float" style="top:17%;right:8%;--fd:6s;font-size:15px">✨</span>
+  <span class="cvr-float" style="top:72%;left:13%;--fd:10s;font-size:14px">🌷</span>
+  <span class="cvr-float" style="top:66%;right:7%;--fd:7s">🦋</span>
+  <span class="cvr-float" style="top:36%;left:4%;--fd:9s;font-size:13px">🎀</span>
+  <span class="cvr-float" style="top:53%;right:4%;--fd:8s;font-size:13px">💕</span>
+
+  <div class="diary-wrap">
+    <div class="diary-book" onclick="openDiary()">
+      <div class="book-spine">
+        <div class="s-dot"></div><div class="s-dot"></div><div class="s-dot"></div>
+        <div class="s-dot"></div><div class="s-dot"></div>
+      </div>
+      <div class="bt-orn">✦ ✦ ✦</div>
+      <div class="bt-title">The Arfa<br>Diaries</div>
+      <div class="bt-sub">a story of becoming 🎀</div>
+      <hr class="bt-div">
+      <div class="bt-flwr">🌸 🦋 🌷</div>
+      <div class="bt-yr">written with love · 2025</div>
+    </div>
+    <button class="open-btn" onclick="openDiary()">🎀 Open the Diary</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CHAPTERS
+══════════════════════════════════════════ -->
+<div id="chapters">
+
+<!-- ─── WELCOME ─── -->
+<div class="chapter active" id="ch0">
+  <button class="bmark" onclick="nc()" title="next"></button>
+  <div class="ch-inner">
+    <div style="text-align:center;font-size:52px;margin-bottom:18px;animation:bookFloat 5s ease-in-out infinite">📖</div>
+    <div class="ch-label">the diary stirs to life…</div>
+    <h1 class="ch-title" style="font-size:clamp(2rem,6vw,3.2rem)">Welcome Home,<br><em>Arfa</em> 🌸</h1>
+    <div class="ch-orn">🎀 ✦ 💕 ✦ 🎀</div>
+
+    <!-- UNIQUE: ink writing line -->
+    <div class="ink-line rv"></div>
+
+    <div class="big-quote rv">
+      "She didn't stumble into becoming — she quietly chose it, one messy, beautiful day at a time."
+    </div>
+
+    <div class="wave-row rv"
+         data-affs="You walked towards something better 🌸|Peace found you when you stopped chasing noise 💕|The right people stayed — and that's everything ✨|Growth doesn't announce itself, but it's real 🌱">
+      <div class="wcard" onclick="wcardClick(this,0)">
+        <span class="wico">🚶‍♀️</span>
+        <div class="wtxt">You walked away</div>
+        <div class="wsub">from things that didn't deserve you</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,1)">
+        <span class="wico">🕊️</span>
+        <div class="wtxt">You found peace</div>
+        <div class="wsub">and chose to protect it</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,2)">
+        <span class="wico">💗</span>
+        <div class="wtxt">You found real ones</div>
+        <div class="wsub">friendships that feel like home</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,3)">
+        <span class="wico">🌱</span>
+        <div class="wtxt">You kept growing</div>
+        <div class="wsub">even when it was hard</div>
+      </div>
+    </div>
+
+    <div class="big-quote rv" style="font-size:clamp(1.05rem,3vw,1.4rem)">
+      This whole diary? Every single word?<br>
+      It was always, <em>always</em> meant for you. 💗
+    </div>
+
+    <!-- AFFIRMATION SECTION on welcome -->
+    <div class="aff-section rv">
+      <div class="aff-h">✨ Little reminders for you, Arfa</div>
+      <div class="aff-cards" id="aff0"></div>
+      <div class="aff-tap">tap one whenever you need it 🌸</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH1: The Girl ─── -->
+<div class="chapter" id="ch1">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter One</div>
+    <h2 class="ch-title">Once There Was<br>a Girl Who <em>Wondered</em> 🌧️</h2>
+    <div class="ch-orn">☁️ ✦ 🌧️ ✦ ☁️</div>
+
+    <!-- UNIQUE: animated raindrops -->
+    <div class="raindrop-row rv">
+      <div class="rdrop"></div><div class="rdrop"></div><div class="rdrop"></div>
+      <div class="rdrop"></div><div class="rdrop"></div>
+    </div>
+
+    <div class="big-quote rv">
+      "She kept hoping — and that quiet, stubborn hope was always the bravest thing about her."
+    </div>
+
+    <div class="vc-grid rv">
+      <div class="vc">
+        <span class="vc-ico">🌀</span>
+        <div>
+          <div class="vc-h">The noise was deafening</div>
+          <div class="vc-t">Life felt like standing inside a storm, watching everyone else dance in the rain. She followed roads that weren't painted for her — not foolishly, but faithfully.</div>
+        </div>
+      </div>
+      <div class="vc">
+        <span class="vc-ico">🔭</span>
+        <div>
+          <div class="vc-h">She kept searching</div>
+          <div class="vc-t">In rooms that couldn't hold her light. In people who didn't know how rare she was. It wasn't weakness — it was a girl who believed the best in everyone.</div>
+        </div>
+      </div>
+      <div class="vc">
+        <span class="vc-ico">🕯️</span>
+        <div>
+          <div class="vc-h">But the flame never died</div>
+          <div class="vc-t">Even buried under the weight of everything — a tiny spark kept going. Stubborn. Warm. Refusing to quit. That flame was you, Arfa. It never went out. 🌸</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter rv">
+      <div class="wseal">🌸</div>
+      <p>The chapters we lived through without understanding are always the ones that teach us the most.</p>
+      <p style="margin-top:12px">Now you understand. And that is genuinely your superpower. 💕</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH2: Choosing Better ─── -->
+<div class="chapter" id="ch2">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Two</div>
+    <h2 class="ch-title">The Quiet<br><em>Revolution</em> 🌷</h2>
+    <div class="ch-orn">🌷 ✦ 💕 ✦ 🌷</div>
+
+    <!-- UNIQUE: blooming petals -->
+    <div class="bloom-row rv">
+      <span class="bloom-petal">🌸</span><span class="bloom-petal">🌷</span>
+      <span class="bloom-petal">🌺</span><span class="bloom-petal">🌸</span>
+      <span class="bloom-petal">🌷</span>
+    </div>
+
+    <div class="big-quote rv">
+      "No announcement. No drama. Just a girl who decided — softly, firmly — that she deserved a different life."
+    </div>
+
+    <div class="wave-row rv"
+         data-affs="Leaving was the bravest thing you did 🌸|Your peace is worth protecting every single day 🕊️|The right people celebrate you, not just tolerate you 💕|Choosing yourself first is how it all begins 🌟">
+      <div class="wcard" onclick="wcardClick(this,0)">
+        <span class="wico">🚪</span>
+        <div class="wtxt">She left</div>
+        <div class="wsub">what was quietly stealing her energy</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,1)">
+        <span class="wico">🛡️</span>
+        <div class="wtxt">She built walls</div>
+        <div class="wsub">the good kind — called boundaries</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,2)">
+        <span class="wico">👯‍♀️</span>
+        <div class="wtxt">She found her people</div>
+        <div class="wsub">the ones who actually show up</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,3)">
+        <span class="wico">💝</span>
+        <div class="wtxt">She chose herself</div>
+        <div class="wsub">and that changed everything</div>
+      </div>
+    </div>
+
+    <div class="vc-grid rv">
+      <div class="vc">
+        <span class="vc-ico">🌺</span>
+        <div>
+          <div class="vc-h">Every boundary was an act of love</div>
+          <div class="vc-t">Not coldness. Not attitude. Pure, genuine love for herself. That takes more courage than most people ever find.</div>
+        </div>
+      </div>
+      <div class="vc">
+        <span class="vc-ico">🌟</span>
+        <div>
+          <div class="vc-h">She stopped shrinking herself</div>
+          <div class="vc-t">She realized she had been folding herself smaller to fit into spaces that were always too small for someone like her. Never again.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH3: Becoming Arfa ─── -->
+<div class="chapter" id="ch3">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Three</div>
+    <h2 class="ch-title">Remembering<br>Who You Are, <em>Arfa</em> ✨</h2>
+    <div class="ch-orn">✨ ✦ 🌟 ✦ ✨</div>
+
+    <!-- UNIQUE: mirror / self-glow -->
+    <div class="mirror-container rv">🦋</div>
+
+    <div class="big-quote rv">
+      "She was never truly lost. Just layered under the weight of everyone else's ideas about who she should be."
+    </div>
+
+    <div class="stickies rv">
+      <div class="sticky" style="--sr:-2deg">I don't owe anyone a smaller version of myself 🌸</div>
+      <div class="sticky" style="--sr:1.5deg">Confidence is a habit I'm building 💫</div>
+      <div class="sticky" style="--sr:-1.5deg">My opinion of me matters most ✨</div>
+      <div class="sticky" style="--sr:2deg">I am allowed to take up space 🌷</div>
+      <div class="sticky" style="--sr:-1deg">Healing isn't linear — and that's okay 🦋</div>
+      <div class="sticky" style="--sr:2.5deg">I choose my own narrative now 🎀</div>
+    </div>
+
+    <div class="vc-grid rv">
+      <div class="vc">
+        <span class="vc-ico">🦋</span>
+        <div>
+          <div class="vc-h">Confidence is built, never born</div>
+          <div class="vc-t">One moment you did the scary thing anyway. Then another. And another. That's not luck — that's you building yourself from the inside out.</div>
+        </div>
+      </div>
+      <div class="vc">
+        <span class="vc-ico">💗</span>
+        <div>
+          <div class="vc-h">Fall back in love with who you're becoming</div>
+          <div class="vc-t">Not the highlight reel version. The real, layered, still-figuring-it-out version. She is genuinely worth loving. 🌸</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH4: Two Worlds ─── -->
+<div class="chapter" id="ch4">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Four</div>
+    <h2 class="ch-title">Two Ways a<br>Day Can <em>Go</em> 📱🌅</h2>
+    <div class="ch-orn">⏰ ✦ 🌅 ✦ ⏰</div>
+
+    <!-- UNIQUE: ticking clock row -->
+    <div class="clock-row rv">
+      <span class="clock-ico">⏰</span>
+      <span>every hour is a choice waiting to be made</span>
+    </div>
+
+    <div class="big-quote rv">
+      "Your 24 hours are yours. What you do with them becomes the life you remember — or the one you don't."
+    </div>
+
+    <div class="split rv">
+      <div class="s-card fad">
+        <div class="s-h">⌛ The Invisible Hours</div>
+        <div class="s-row">📱 Scrolling into nothing</div>
+        <div class="s-row">😶 Hours leave without a trace</div>
+        <div class="s-row">💭 Comparing yourself to strangers</div>
+        <div class="s-row">😞 Restless, never quite full</div>
+        <div class="s-row">👻 Alone in a crowded feed</div>
+        <div class="s-row">🔁 Tomorrow looks just like today</div>
+      </div>
+      <div class="s-card liv">
+        <div class="s-h">✨ The Hours That Stay</div>
+        <div class="s-row">📚 Something that grows your mind</div>
+        <div class="s-row">🚶 Breathing actual fresh air</div>
+        <div class="s-row">💬 A real conversation at home</div>
+        <div class="s-row">🍳 Making something together</div>
+        <div class="s-row">🌅 Watching the sky change colors</div>
+        <div class="s-row">😂 A laugh that hurts your stomach</div>
+      </div>
+    </div>
+
+    <div class="big-quote rv">
+      "Life gets breathtakingly beautiful the moment you actually start living it. 🌸"
+    </div>
+
+    <div class="wave-row rv"
+         data-affs="Every real moment you choose matters 🌸|One better decision today builds tomorrow 💫|You are allowed to put the phone down and just exist ✨|Real life is always more beautiful than the feed 🌅">
+      <div class="wcard" onclick="wcardClick(this,0)">
+        <span class="wico">📸</span>
+        <div class="wtxt">Capture moments</div>
+        <div class="wsub">with people physically in front of you</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,1)">
+        <span class="wico">☕</span>
+        <div class="wtxt">Be where you are</div>
+        <div class="wsub">the small moments become the big ones</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,2)">
+        <span class="wico">🎯</span>
+        <div class="wtxt">One better habit</div>
+        <div class="wsub">just one, today</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH5: Family ─── -->
+<div class="chapter" id="ch5">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Five</div>
+    <h2 class="ch-title">The Ones Who<br>Were Always <em>Home</em> 🏡</h2>
+    <div class="ch-orn">💛 ✦ 🏡 ✦ 💛</div>
+
+    <!-- UNIQUE: glowing home -->
+    <div class="home-glow rv">🏡</div>
+
+    <div class="big-quote rv">
+      "Someday this house will just be a memory you drive past. Make it a memory worth aching for."
+    </div>
+
+    <div class="fam-grid rv">
+      <div class="ftile">
+        <span class="ftile-ico">🤝</span>
+        <div class="ftile-h">Help without waiting to be asked</div>
+        <div class="ftile-t">That one habit changes everything about how a home feels.</div>
+      </div>
+      <div class="ftile">
+        <span class="ftile-ico">💬</span>
+        <div class="ftile-h">Talk just to talk</div>
+        <div class="ftile-t">Not when you need something. Just because you're both right there.</div>
+      </div>
+      <div class="ftile">
+        <span class="ftile-ico">👧</span>
+        <div class="ftile-h">Be the one they look up to</div>
+        <div class="ftile-t">Younger eyes in that house are watching what you do with your life.</div>
+      </div>
+      <div class="ftile">
+        <span class="ftile-ico">😌</span>
+        <div class="ftile-h">Bring your patience home first</div>
+        <div class="ftile-t">The people who see your worst deserve your best even more.</div>
+      </div>
+      <div class="ftile">
+        <span class="ftile-ico">📸</span>
+        <div class="ftile-h">Take the photo</div>
+        <div class="ftile-t">Of boring evenings, shared meals, loud gatherings. Future-you will cry over them.</div>
+      </div>
+      <div class="ftile">
+        <span class="ftile-ico">🍳</span>
+        <div class="ftile-h">Cook something together</div>
+        <div class="ftile-t">The kitchen makes the best memories. Even when the food burns.</div>
+      </div>
+    </div>
+
+    <div class="letter rv">
+      <div class="wseal">💛</div>
+      <p>This house taught you what love looks and sounds like.</p>
+      <p style="margin-top:10px">Help it feel like love — on the ordinary Tuesday mornings too. 🏡</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH6: Dreams ─── -->
+<div class="chapter" id="ch6">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Six</div>
+    <h2 class="ch-title">The Life That's<br>Waiting, <em>Arfa</em> 🌟</h2>
+    <div class="ch-orn">🌟 ✦ 🚀 ✦ 🌸</div>
+
+    <!-- UNIQUE: shooting stars -->
+    <div class="rv" style="overflow:hidden;height:40px;position:relative">
+      <span class="shoot-star">⭐</span>
+      <span class="shoot-star">✨</span>
+    </div>
+
+    <div class="big-quote rv">
+      "The most beautiful chapter of your story hasn't been written yet. The pen is in your hand right now."
+    </div>
+
+    <div class="dgrid rv">
+      <div class="dcard" onclick="showDream('🎓','Graduate, and mean it','Every tired study session you push through is a conversation with your future self — and she is so grateful you showed up.')">
+        <span class="dico">🎓</span><div class="dtxt">Graduate Proudly</div></div>
+      <div class="dcard" onclick="showDream('✨','Collect skills like treasures','A skill nobody can take from you is a door nobody can close on you. Learn something new every season.')">
+        <span class="dico">✨</span><div class="dtxt">Learn Skills</div></div>
+      <div class="dcard" onclick="showDream('💛','Stand on your own feet','Financial independence isn\'t just about money. It\'s the feeling of knowing you chose your life — not survived it.')">
+        <span class="dico">💛</span><div class="dtxt">Be Independent</div></div>
+      <div class="dcard" onclick="showDream('🌿','Treat your body like a friend','Sleep well. Move your body. Eat things that make you feel alive. You deserve to feel genuinely good.')">
+        <span class="dico">🌿</span><div class="dtxt">Glow Healthy</div></div>
+      <div class="dcard" onclick="showDream('🗺️','Go somewhere new','The world is staggeringly gorgeous and it is waiting for you. A train, a flight, even a new part of the city.')">
+        <span class="dico">🗺️</span><div class="dtxt">Explore</div></div>
+      <div class="dcard" onclick="showDream('🦋','Build confidence daily','You don\'t wait for courage. You do the thing while terrified — and call that courage after.')">
+        <span class="dico">🦋</span><div class="dtxt">Grow Braver</div></div>
+      <div class="dcard" onclick="showDream('🏡','Build a peaceful home','Whatever four walls you end up inside — make them feel safe. Warm. Like a hug you can live in.')">
+        <span class="dico">🏡</span><div class="dtxt">Build Peace</div></div>
+      <div class="dcard" onclick="showDream('💌','Keep the real ones close','One friend who picks up on the second ring is worth more than a thousand who only watch your stories.')">
+        <span class="dico">💌</span><div class="dtxt">Real Friends</div></div>
+      <div class="dcard" onclick="showDream('📖','Try one good book','Not a lecture — a gift. One book can rewire the way you see everything. Just one. 🌸')">
+        <span class="dico">📖</span><div class="dtxt">Explore Books</div></div>
+    </div>
+    <p class="rv" style="text-align:center;font-family:'Dancing Script',cursive;color:#b08090;font-size:.95rem">tap any dream card, pookie 🎀</p>
+  </div>
+</div>
+
+<!-- ─── CH7: Heart Notes ─── -->
+<div class="chapter" id="ch7">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">Chapter Seven</div>
+    <h2 class="ch-title">Notes Pinned<br>to Your <em>Heart</em> 💕</h2>
+    <div class="ch-orn">💕 ✦ 🎀 ✦ 💕</div>
+
+    <!-- UNIQUE: beating hearts row -->
+    <div class="heart-row rv">
+      <span class="hpulse">💕</span><span class="hpulse">💗</span>
+      <span class="hpulse">❤️</span><span class="hpulse">💗</span>
+      <span class="hpulse">💕</span>
+    </div>
+
+    <div class="big-quote rv">
+      "The things you need to hear most are the things you keep forgetting. So here they are again."
+    </div>
+
+    <div class="stickies rv">
+      <div class="sticky" style="--sr:-2deg">Growing, even when it's invisible 🌱</div>
+      <div class="sticky" style="--sr:1.5deg">I don't need every room to love me 💫</div>
+      <div class="sticky" style="--sr:-1.5deg">Today's effort is tomorrow's freedom ✨</div>
+      <div class="sticky" style="--sr:2deg">Real life &gt; the feed. Every time 🌅</div>
+      <div class="sticky" style="--sr:-1deg">Peace is a practice, not a destination 🌸</div>
+      <div class="sticky" style="--sr:1deg">My family gets my best, not my leftovers 💛</div>
+      <div class="sticky" style="--sr:-2.5deg">I'm writing a better story right now 📖</div>
+      <div class="sticky" style="--sr:1.5deg">I extend to myself the grace I give others 🤍</div>
+      <div class="sticky" style="--sr:-1deg">Someone I'm proud of lives inside me 🌷</div>
+      <div class="sticky" style="--sr:2.5deg">Good things grow slowly — and that's okay ⭐</div>
+    </div>
+
+    <!-- BIG AFFIRMATION SECTION -->
+    <div class="aff-section rv">
+      <div class="aff-h">💗 Your Personal Affirmations</div>
+      <div class="aff-cards" id="aff7"></div>
+      <div class="aff-tap">tap each one — let it land 🌸</div>
+    </div>
+
+    <div class="letter rv" style="margin-top:28px">
+      <div class="wseal">🎀</div>
+      <p>Dear Arfa,</p><br>
+      <p>This isn't pride because everything is perfect.</p>
+      <p>This is pride because you kept moving when life got blurry and you didn't have a map.</p>
+      <p>You chose differently. You kept learning. You got stronger in the places that broke.</p>
+      <p>And you still — somehow — have the most beautiful dreams.</p><br>
+      <p style="text-align:right;margin-top:10px;font-size:1.25rem">Never stop chasing them. 🌸</p>
+      <p style="text-align:right;font-size:1.1rem;margin-top:4px;opacity:.7">with so much love 💕</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CH8: Full Affirmation Room ─── -->
+<div class="chapter" id="ch8">
+  <button class="bmark" onclick="nc()"></button>
+  <div class="ch-inner">
+    <div class="ch-label">The Affirmation Room</div>
+    <h2 class="ch-title">A Room Made<br>Just for <em>You</em> 🌸</h2>
+    <div class="ch-orn">🌸 ✦ ✨ ✦ 💕 ✦ 🌸</div>
+
+    <!-- UNIQUE: orbiting stars -->
+    <div class="orbit-wrap rv" style="margin:20px auto">
+      <div class="orbit-center">🌸</div>
+      <span class="orbit-star" style="--od:3s">✨</span>
+      <span class="orbit-star" style="--od:4s;animation-delay:-1.3s">💕</span>
+      <span class="orbit-star" style="--od:5s;animation-delay:-2.5s">🌟</span>
+    </div>
+
+    <div class="big-quote rv">
+      "Come here when the world feels heavy. Everything in this room is for you."
+    </div>
+
+    <div class="aff-section rv">
+      <div class="aff-h">🌸 About who you are</div>
+      <div class="aff-cards" id="aff8a"></div>
+    </div>
+
+    <div class="aff-section rv" style="margin-top:20px">
+      <div class="aff-h">✨ About your future</div>
+      <div class="aff-cards" id="aff8b"></div>
+    </div>
+
+    <div class="aff-section rv" style="margin-top:20px">
+      <div class="aff-h">💕 About your worth</div>
+      <div class="aff-cards" id="aff8c"></div>
+    </div>
+
+    <div class="aff-tap rv" style="margin-top:24px;font-size:.95rem">tap any affirmation to let it float 🎀</div>
+
+    <div class="wave-row rv" style="margin-top:28px"
+         data-affs="You are doing better than you think 🌸|Progress is real even when invisible 💫|Today is a good day to be kind to yourself ✨|You are becoming — and that's everything 🌱">
+      <div class="wcard" onclick="wcardClick(this,0)">
+        <span class="wico">🌸</span>
+        <div class="wtxt">You're doing well</div>
+        <div class="wsub">better than you realize</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,1)">
+        <span class="wico">💫</span>
+        <div class="wtxt">Progress is real</div>
+        <div class="wsub">even when you can't see it</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,2)">
+        <span class="wico">🌟</span>
+        <div class="wtxt">Be gentle today</div>
+        <div class="wsub">especially with yourself</div>
+      </div>
+      <div class="wcard" onclick="wcardClick(this,3)">
+        <span class="wico">🌱</span>
+        <div class="wtxt">You are becoming</div>
+        <div class="wsub">and that's everything</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FINAL ─── -->
+<div class="chapter" id="chf">
+  <div class="ch-inner" style="text-align:center">
+    <div style="font-size:60px;margin-bottom:20px;animation:bookFloat 4s ease-in-out infinite">🌸</div>
+    <div class="ch-label">the last page</div>
+    <h2 class="ch-title">Congratulations,<br><em>Arfa</em> 🎀</h2>
+    <div class="ch-orn">🌸 ✦ 📖 ✦ ✨ ✦ 🎀 ✦ 🌸</div>
+
+    <!-- UNIQUE: confetti celebration -->
+    <div class="confetti-row rv">
+      <span class="conf" style="--cd:1.8s">🎀</span>
+      <span class="conf" style="--cd:2.2s;animation-delay:.3s">🌸</span>
+      <span class="conf" style="--cd:1.6s;animation-delay:.6s">✨</span>
+      <span class="conf" style="--cd:2.4s;animation-delay:.2s">💕</span>
+      <span class="conf" style="--cd:1.9s;animation-delay:.8s">🌟</span>
+      <span class="conf" style="--cd:2.1s;animation-delay:.4s">🦋</span>
+      <span class="conf" style="--cd:1.7s;animation-delay:.7s">💗</span>
+    </div>
+
+    <div class="big-quote rv" style="text-align:left;font-size:.98rem;font-style:normal;font-family:'Nunito',sans-serif;line-height:1.9;padding:34px">
+      <p style="font-family:'Dancing Script',cursive;font-size:1.25rem;margin-bottom:14px;color:var(--dusty)">Dear Arfa,</p>
+      <p style="margin-bottom:12px">This diary was never about the person you were trying to leave behind. It was always, only, about the person you were quietly becoming — even on the days you couldn't feel it happening.</p>
+      <p style="margin-bottom:12px">Every choice you made that protected your peace — even when it was uncomfortable, even when nobody understood — that was you showing up for yourself. That matters more than you know.</p>
+      <p style="margin-bottom:12px">The pages behind you are lined with lessons. The pages ahead are completely, beautifully blank.</p>
+      <p style="margin-bottom:12px">Fill them with conversations that leave you feeling full. With skills that make you proud. With sunsets and family dinners and the kind of laughter that makes your cheeks hurt. With kindness — first for yourself, then for everyone around you.</p>
+      <p style="margin-bottom:20px">One day you'll look back at this exact moment and understand — the happiest chapter wasn't something that happened to you. It was something you patiently, lovingly, bravely wrote — one honest choice at a time.</p>
+      <p style="font-family:'Dancing Script',cursive;font-size:1.45rem;text-align:right;color:var(--dusty)">With everything 🌸</p>
+    </div>
+
+    <div class="rv" style="font-size:2rem;letter-spacing:6px;margin:24px 0">🌸 🎀 📖 🦋 💕 ⭐ 🌷</div>
+
+    <div class="aff-section rv">
+      <div class="aff-h">🎀 Take one with you</div>
+      <div class="aff-cards" id="aff-final"></div>
+      <div class="aff-tap">your closing gift 🌸</div>
+    </div>
+
+    <button onclick="goTo(0)" style="margin-top:32px;background:linear-gradient(135deg,var(--rose),var(--dusty));border:none;color:#fff;
+    padding:15px 40px;border-radius:32px;font-family:'Dancing Script',cursive;font-size:1.25rem;
+    box-shadow:0 6px 24px rgba(212,104,138,.38);transition:all .3s ease"
+    onmouseover="this.style.transform='translateY(-4px) scale(1.05)'"
+    onmouseout="this.style.transform='none'">
+      🌸 Read it again from the start
+    </button>
+  </div>
+</div>
+
+</div><!-- /chapters -->
+
+<!-- NAV -->
+<nav id="nav">
+  <button class="nb act" onclick="goTo(0)">🏠 Home</button>
+  <div class="n-dot"></div>
+  <button class="nb" onclick="goTo(1)">🌧️ Lost</button>
+  <button class="nb" onclick="goTo(2)">🌷 Better</button>
+  <button class="nb" onclick="goTo(3)">✨ Arfa</button>
+  <button class="nb" onclick="goTo(4)">📱 Life</button>
+  <button class="nb" onclick="goTo(5)">🏡 Family</button>
+  <button class="nb" onclick="goTo(6)">🌟 Dreams</button>
+  <button class="nb" onclick="goTo(7)">💕 Heart</button>
+  <div class="n-dot"></div>
+  <button class="nb" onclick="goTo(8)">🌸 Affirmations</button>
+  <button class="nb" onclick="goTo(9)">🎀 End</button>
+</nav>
+
+<!-- DREAM MODAL -->
+<div id="dmod" onclick="closeDream()">
+  <div id="dmod-in" onclick="event.stopPropagation()">
+    <button id="dmod-cls" onclick="closeDream()">✕</button>
+    <div id="dm-ico" style="font-size:56px;margin-bottom:14px"></div>
+    <h3 id="dm-title" style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.35rem;color:var(--ink);margin-bottom:14px"></h3>
+    <p id="dm-txt" style="font-size:.95rem;line-height:1.85;color:var(--ink2)"></p>
+    <div style="margin-top:22px;font-size:22px;letter-spacing:6px">🌸 🎀 🌸</div>
+  </div>
+</div>
+
+<!-- AFF POP -->
+<div id="aff-pop" style="display:none"></div>
+
+<script>
+// ═══════════════════════════════════════
+// CURSOR — 🎀, RAf-synced, never arrow
+// ═══════════════════════════════════════
+const curEl = document.getElementById('cur');
+let cx=window.innerWidth/2, cy=window.innerHeight/2;
+let rafPending=false;
+
+document.addEventListener('mousemove', e=>{
+  cx=e.clientX; cy=e.clientY;
+  if(!rafPending){ rafPending=true; requestAnimationFrame(moveCursor); }
+  spawnTrail(cx,cy);
+},{passive:true});
+
+function moveCursor(){
+  curEl.style.left=cx+'px'; curEl.style.top=cy+'px';
+  rafPending=false;
+}
+
+// deep sparkle trail
+const skColors=['#f9a8c9','#d4b8ed','#fde8c8','#a78bfa','#ffc0cb','#c084fc','#f0abfc','#fca5a5','#f9c6d0'];
+const skEmojis=['✨','🌸','💕','⭐','🌟','🎀','💫','🌷'];
+let skCount=0;
+
+function spawnTrail(x,y){
+  // 3 dot sparks per move
+  for(let i=0;i<3;i++){
+    const s=document.createElement('div');
+    s.className='sk';
+    const sz=Math.random()*8+2;
+    const ang=Math.random()*Math.PI*2;
+    const dist=15+Math.random()*45;
+    const dur=(0.5+Math.random()*.5).toFixed(2)+'s';
+    s.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      left:${x+Math.random()*6-3}px;top:${y+Math.random()*6-3}px;
+      background:${skColors[Math.floor(Math.random()*skColors.length)]};
+      box-shadow:0 0 ${sz}px ${skColors[Math.floor(Math.random()*skColors.length)]}88;
+      --tx:${Math.cos(ang)*dist}px;--ty:${Math.sin(ang)*dist}px;--dur:${dur};
+    `;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),parseFloat(dur)*1000+50);
+  }
+  // 1 emoji spark every 5 moves
+  skCount++;
+  if(skCount%5===0){
+    const ek=document.createElement('div');
+    ek.className='ek';
+    const ang=Math.random()*Math.PI*2;
+    const dist=30+Math.random()*50;
+    const rot=(Math.random()*360-180).toFixed(0)+'deg';
+    ek.textContent=skEmojis[Math.floor(Math.random()*skEmojis.length)];
+    ek.style.cssText=`left:${x}px;top:${y}px;--tx:${Math.cos(ang)*dist}px;--ty:${Math.sin(ang)*dist}px;--rot:${rot};`;
+    document.body.appendChild(ek);
+    setTimeout(()=>ek.remove(),950);
+  }
+}
+
+// ═══════════════════════════════════════
+// BUTTERFLIES
+// ═══════════════════════════════════════
+const bfbg=document.getElementById('bfbg');
+const bfList=['🦋','🌸','🌷','💕','✨','🎀','🌟','🍀','💖'];
+for(let i=0;i<20;i++){
+  const b=document.createElement('div');
+  b.className='bfly';
+  const bx=(Math.random()-0.5)*140;
+  b.style.cssText=`left:${Math.random()*100}%;font-size:${11+Math.random()*13}px;
+    --bx:${bx}px;--bx2:${bx+(Math.random()-0.5)*70}px;
+    animation-duration:${9+Math.random()*14}s;animation-delay:-${Math.random()*14}s;`;
+  b.textContent=bfList[Math.floor(Math.random()*bfList.length)];
+  bfbg.appendChild(b);
+}
+const sidePos=['top:7%;left:2%','top:10%;right:3%','top:42%;left:1%','top:58%;right:2%','top:78%;left:4%','top:82%;right:4%','top:25%;left:3%','top:90%;left:50%'];
+['🦋','🌸','💕','🎀','✨','🌷','🦋','🌸'].forEach((e,i)=>{
+  const f=document.createElement('div');
+  f.className='bfly-side';
+  const sx=(Math.random()*16-8).toFixed(0)+'px';
+  const sy=(Math.random()*20-10).toFixed(0)+'px';
+  f.style.cssText=`${sidePos[i]};font-size:${13+Math.random()*9}px;--sx:${sx};--sy:${sy};
+    animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*4}s;`;
+  f.textContent=e;
+  bfbg.appendChild(f);
+});
+
+// ═══════════════════════════════════════
+// AFFIRMATION DATA
+// ═══════════════════════════════════════
+const AFF_ALL=[
+  "I am exactly where I need to be right now 🌸",
+  "My softness is not weakness — it is grace 💕",
+  "I release what no longer serves my soul ✨",
+  "I am growing in ways I haven't noticed yet 🌱",
+  "Peace is something I choose, every single day 🕊️",
+  "I deserve friendships that feel like sunshine 💛",
+  "My future self is cheering me on right now 🌟",
+  "I am allowed to change my mind and change my life 🦋",
+  "Good things are always finding their way to me 🌸",
+  "I protect my energy like it's precious — because it is 🛡️",
+  "I am writing a story worth reading 📖",
+  "I choose kindness for myself first 🤍",
+  "My progress is real, even when invisible 💫",
+  "I am becoming someone I genuinely like 🌷",
+  "I don't need to perform for anyone's approval 🎀",
+  "Every good choice I make is an act of self-love ❤️",
+  "I trust the version of me that's still becoming 🌙",
+  "My voice deserves to be heard — including by me 💬",
+  "I am healing, and that is beautiful work 🌿",
+  "I am building a life that actually belongs to me ✨",
+];
+
+function buildAffs(containerId, indices){
+  const c=document.getElementById(containerId);
+  if(!c) return;
+  indices.forEach(i=>{
+    const card=document.createElement('div');
+    card.className='aff-card';
+    card.textContent=AFF_ALL[i];
+    card.onclick=()=>floatAff(AFF_ALL[i],card);
+    c.appendChild(card);
+  });
+}
+
+buildAffs('aff0',[0,1,4,6,10,13]);
+buildAffs('aff7',[2,5,8,11,14,16,18,19]);
+buildAffs('aff8a',[0,1,13,14,7,17]);
+buildAffs('aff8b',[6,10,19,12,16,9]);
+buildAffs('aff8c',[3,4,8,11,18,15]);
+buildAffs('aff-final',[6,0,19,10,13]);
+
+function floatAff(txt, el){
+  const rect=el.getBoundingClientRect();
+  const f=document.createElement('div');
+  f.className='aff-float';
+  f.textContent=txt;
+  f.style.cssText=`left:${Math.max(10,rect.left)}px;top:${rect.top}px;`;
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),2100);
+  // also burst sparks
+  for(let i=0;i<6;i++){
+    const s=document.createElement('div');s.className='sk';
+    const sz=Math.random()*7+3;
+    const ang=Math.random()*Math.PI*2;const dist=30+Math.random()*50;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${rect.left+rect.width/2}px;top:${rect.top}px;
+      background:${skColors[Math.floor(Math.random()*skColors.length)]};--tx:${Math.cos(ang)*dist}px;--ty:${Math.sin(ang)*dist}px;`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+  }
+}
+
+// ═══════════════════════════════════════
+// WAVE CARD CLICK — ripple + popup
+// ═══════════════════════════════════════
+function wcardClick(card, idx){
+  // ripple
+  const rip=document.createElement('div');
+  rip.className='ripple';
+  rip.style.cssText=`width:${card.offsetWidth*2}px;height:${card.offsetWidth*2}px;
+    left:${card.offsetWidth/2-card.offsetWidth}px;top:${card.offsetHeight/2-card.offsetWidth}px;`;
+  card.appendChild(rip);
+  setTimeout(()=>rip.remove(),700);
+
+  // get affirmation from parent row
+  const row=card.closest('.wave-row');
+  const affs=row.dataset.affs.split('|');
+  const msg=affs[idx]||affs[0];
+
+  // show popup near card
+  const pop=document.getElementById('aff-pop');
+  const rect=card.getBoundingClientRect();
+  pop.textContent=msg;
+  pop.className=''; // remove hiding
+  pop.style.cssText=`display:block;left:${Math.min(rect.left,window.innerWidth-260)}px;top:${Math.max(rect.top-90,10)}px;pointer-events:none;`;
+  void pop.offsetWidth; // reflow
+  pop.className=''; // reset anim
+
+  clearTimeout(pop._t);
+  pop._t=setTimeout(()=>{
+    pop.classList.add('hiding');
+    setTimeout(()=>{pop.style.display='none';pop.className='';},320);
+  },3200);
+}
+
+// ═══════════════════════════════════════
+// CHAPTERS
+// ═══════════════════════════════════════
+const cids=['ch0','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','chf'];
+let curPage=0;
+
+function openDiary(){
+  const ov=document.createElement('div');
+  ov.className='pflip';document.body.appendChild(ov);
+  ov.animate(
+    [{transform:'scaleX(0)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.5},{transform:'scaleX(0)',opacity:0}],
+    {duration:700,easing:'ease-in-out'}
+  ).onfinish=()=>{
+    ov.remove();
+    document.getElementById('cover').style.display='none';
+    document.getElementById('chapters').style.display='block';
+    document.getElementById('nav').classList.add('on');
+    doReveal();
+  };
+}
+
+function goTo(n){
+  if(n<0||n>=cids.length)return;
+  const from=document.getElementById(cids[curPage]);
+  const to=document.getElementById(cids[n]);
+  if(!to||from===to)return;
+  from.querySelectorAll('.rv.on').forEach(el=>el.classList.remove('on'));
+  const ov=document.createElement('div');ov.className='pflip';document.body.appendChild(ov);
+  ov.animate(
+    [{transform:'scaleX(0)',opacity:1},{transform:'scaleX(1)',opacity:1,offset:.5},{transform:'scaleX(0)',opacity:0}],
+    {duration:440,easing:'ease-in-out'}
+  ).onfinish=()=>{
+    ov.remove();
+    from.classList.remove('active');
+    to.classList.add('active');
+    curPage=n;window.scrollTo(0,0);
+    updateNav();doReveal();updateProg();
+  };
+}
+function nc(){goTo(curPage+1)}
+
+function updateNav(){
+  document.querySelectorAll('.nb').forEach((b,i)=>b.classList.toggle('act',i===curPage));
+}
+function updateProg(){
+  document.getElementById('prog').style.width=(curPage/(cids.length-1)*100)+'%';
+}
+function doReveal(){
+  setTimeout(()=>{
+    document.querySelectorAll('.chapter.active .rv').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('on'),i*105);
+    });
+  },160);
+}
+
+// ═══════════════════════════════════════
+// DREAM MODAL
+// ═══════════════════════════════════════
+function showDream(ico,title,txt){
+  document.getElementById('dm-ico').textContent=ico;
+  document.getElementById('dm-title').textContent=title;
+  document.getElementById('dm-txt').textContent=txt;
+  document.getElementById('dmod').style.display='flex';
+}
+function closeDream(){document.getElementById('dmod').style.display='none'}
+
+// ═══════════════════════════════════════
+// HEART BURST on click
+// ═══════════════════════════════════════
+document.addEventListener('click',e=>{
+  if(e.target.closest('button')||e.target.closest('.dcard')||e.target.closest('.aff-card')||e.target.closest('.wcard'))return;
+  const items=['💕','🌸','✨','🎀','💗','🌷','⭐','🌟','💫'];
+  for(let i=0;i<5;i++){
+    const h=document.createElement('div');h.className='hb';
+    h.textContent=items[Math.floor(Math.random()*items.length)];
+    const ang=Math.random()*Math.PI*2;const dist=50+Math.random()*70;
+    h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;font-size:${14+Math.random()*12}px;
+      --hx:${Math.cos(ang)*dist}px;--hy:${Math.sin(ang)*dist}px;`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),900);
+  }
+},{passive:true});
+
+// keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nc();}
+  if(e.key==='ArrowLeft'){e.preventDefault();goTo(curPage-1);}
+});
+
+// init
+setTimeout(doReveal,150);
+</script>
+</body>
+</html>
